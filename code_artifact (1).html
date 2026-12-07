@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رِحْلَةُ الْفَهْمِ الْقِرَائِيِّ: رَيَّانُ يَزُورُ عَمَّهُ | لُغَتِي الْجَمِيلَةُ</title>
+    <!-- استيراد خطي تجوال والقاهرة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة أيقونات Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 45%, #F5F3FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .font-title {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .game-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
+        }
+        .game-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.14);
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+        }
+        .game-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .reading-passage {
+            line-height: 2.35;
+            font-size: 1.12rem;
+        }
+
+        @media (min-width: 640px) {
+            .reading-passage {
+                line-height: 2.5;
+                font-size: 1.22rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #certificate-card {
+                box-shadow: none !important;
+                border: 6px double #0D9488 !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between p-3 sm:p-6">
+
+    <!-- الشريط العلوي أثناء اللعب -->
+    <header id="game-header" class="hidden max-w-4xl w-full mx-auto bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-md border border-teal-200 mb-4 no-print animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 text-white flex items-center justify-center font-bold text-xl shadow-sm shrink-0">
+                    <i class="ph-fill ph-book-open-text"></i>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-md mb-0.5 border border-teal-100">
+                        <span>🏫 الْمَدْرَسَةُ: الابْتِدَائِيَّةُ ٤٠٤</span>
+                        <span>|</span>
+                        <span>👩‍🏫 الْمُعَلِّمَةُ: أَمِيرَةُ الْمُوسَى</span>
+                    </div>
+                    <p id="header-student-name" class="text-xs font-extrabold text-purple-700">الْبَطَلَةُ: مبدعة</p>
+                    <h2 id="header-stage-title" class="text-sm sm:text-base font-extrabold text-slate-800">الْمَرْحَلَةُ ١: الْفَهْمُ الْحَرْفِيُّ</h2>
+                </div>
+            </div>
+
+            <!-- شريط التقدم -->
+            <div class="flex-1 max-w-xs mx-2 hidden sm:block">
+                <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+                    <span>التَّقَدُّمُ فِي الرِّحْلَةِ</span>
+                    <span id="progress-text">٢٥٪</span>
+                </div>
+                <div class="w-full h-3 bg-teal-100 rounded-full overflow-hidden p-0.5">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-teal-600 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <!-- النقاط والأزرار المساعدة -->
+            <div class="flex items-center gap-2">
+                <button onclick="openReadingModal()" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3 py-1.5 rounded-xl flex items-center gap-1.5 font-extrabold text-xs sm:text-sm transition shadow-xs" title="العودة إلى نص القراءة">
+                    <i class="ph-fill ph-book-bookmark text-lg text-purple-600"></i>
+                    <span>نَصُّ الْقِرَاءَةِ</span>
+                </button>
+
+                <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-inner">
+                    <span class="text-base">⭐</span>
+                    <span id="score-display" class="font-black text-amber-600 text-base sm:text-lg">٠</span>
+                    <span class="text-xs font-bold text-amber-700">نُقْطَةً</span>
+                </div>
+
+                <button id="sound-toggle" onclick="toggleSound()" class="p-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 transition" title="تَشْغِيلُ أَوْ كَتْمُ الصَّوْتِ">
+                    <i id="sound-icon" class="ph-fill ph-speaker-high text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- شريط التقدم للجوال -->
+        <div class="w-full h-2 bg-teal-100 rounded-full overflow-hidden mt-3 sm:hidden">
+            <div id="progress-bar-mobile" class="h-full bg-gradient-to-l from-teal-600 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="max-w-4xl w-full mx-auto flex-1 flex flex-col justify-center">
+
+        <!-- ١. شاشة البداية الترحيبية -->
+        <section id="screen-welcome" class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-teal-200 text-center animate-pop">
+            <!-- شارة البيانات الرسمية -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-gradient-to-l from-teal-50 via-emerald-50 to-teal-50 border border-teal-200 px-4 py-2 rounded-2xl mb-5 shadow-sm">
+                <span class="text-xs sm:text-sm font-extrabold text-teal-800 flex items-center gap-1.5">
+                    <i class="ph-fill ph-buildings text-base text-teal-600"></i>
+                    <span>الْمَدْرَسَةُ: الابْتِدَائِيَّةُ ٤٠٤</span>
+                </span>
+                <span class="text-teal-300 font-bold">|</span>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-1.5">
+                    <i class="ph-fill ph-chalkboard-teacher text-base text-emerald-600"></i>
+                    <span>الْمُعَلِّمَةُ: أَمِيرَةُ الْمُوسَى</span>
+                </span>
+            </div>
+
+            <div class="w-24 h-24 mx-auto mb-4 bg-gradient-to-tr from-teal-100 to-emerald-200 rounded-full flex items-center justify-center shadow-inner animate-float relative">
+                <span class="text-5xl">📖</span>
+                <span class="absolute -bottom-1 -right-1 text-2xl">✨</span>
+            </div>
+
+            <span class="inline-block bg-purple-100 text-purple-800 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full mb-2">
+                لُغَتِي الْجَمِيلَةُ • الصَّفُّ السَّادِسُ الابْتِدَائِيُّ • صَفْحَةُ ١٤٥
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-teal-700 via-emerald-600 to-purple-700 mb-3">
+                رِحْلَةُ الْفَهْمِ الْقِرَائِيِّ: رَيَّانُ يَزُورُ عَمَّهُ
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
+                أَهْلاً بِكِ يَا قَارِئَتَنَا الْمُبْدِعَةَ! سَنَنْطَلِقُ مَعاً فِي رِحْلَةٍ تَفَاعُلِيَّةٍ مُمْتِعَةٍ لِقِرَاءَةِ نَصِّ <strong>«رَيَّانُ يَزُورُ عَمَّهُ»</strong>، وَقِيَاسِ مَهَارَاتِكِ فِي مُسْتَوَيَاتِ الْفَهْمِ الْقِرَائِيِّ الْأَرْبَعَةِ:
+            </p>
+
+            <!-- بطاقات مستويات الفهم القرائي الأربعة -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-right">
+                <div class="bg-teal-50 p-3 rounded-2xl border border-teal-200">
+                    <div class="text-xl mb-1">🔎</div>
+                    <h3 class="font-extrabold text-teal-900 text-xs sm:text-sm">١. الْفَهْمُ الْحَرْفِيُّ</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">اسْتِخْرَاجُ الْمَعْلُومَاتِ وَالْأَحْدَاثِ الْمُبَاشِرَةِ.</p>
+                </div>
+                <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200">
+                    <div class="text-xl mb-1">🧠</div>
+                    <h3 class="font-extrabold text-purple-900 text-xs sm:text-sm">٢. الْفَهْمُ التَّفْسِيرِيُّ</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">اسْتِنْتَاجُ الْمَعَانِي وَالدَّوَافِعِ وَالْأَسْبَابِ.</p>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200">
+                    <div class="text-xl mb-1">🌱</div>
+                    <h3 class="font-extrabold text-amber-900 text-xs sm:text-sm">٣. الْفَهْمُ التَّطْبِيقِيُّ</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">رَبْطُ الْقِيَمِ بِالْحَيَاةِ وَمَوَاقِفِهَا.</p>
+                </div>
+                <div class="bg-rose-50 p-3 rounded-2xl border border-rose-200">
+                    <div class="text-xl mb-1">⚖️</div>
+                    <h3 class="font-extrabold text-rose-900 text-xs sm:text-sm">٤. الْفَهْمُ النَّقْدِيُّ</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">التَّمْيِيزُ بَيْنَ الْحَقِيقَةِ وَالرَّأْيِ وَالتَّقْيِيمُ.</p>
+                </div>
+            </div>
+
+            <!-- نموذج إدخال بيانات الطالبة -->
+            <div class="max-w-lg mx-auto mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-right">
+                <div class="sm:col-span-2">
+                    <label for="student-name-input" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                        اسْمُ الطَّالِبَةِ <span class="text-rose-500">*</span>:
+                    </label>
+                    <input type="text" id="student-name-input" placeholder="اكْتُبِي اسْمَكِ الثُّلَاثِيَّ هُنَا..." maxlength="45"
+                        oninput="document.getElementById('name-error-msg').classList.add('hidden')"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-teal-200 focus:border-teal-600 focus:outline-none font-bold text-slate-800 bg-teal-50/40 transition">
+                </div>
+                <div>
+                    <label for="student-class-input" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                        الْفَصْلُ (اخْتِيَارِيٌّ):
+                    </label>
+                    <input type="text" id="student-class-input" placeholder="مِثَالٌ: السَّادِسُ / أ" maxlength="20"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-teal-200 focus:border-teal-600 focus:outline-none font-bold text-slate-800 bg-teal-50/40 transition">
+                </div>
+                <p id="name-error-msg" class="hidden sm:col-span-3 text-center text-xs font-bold text-rose-600 bg-rose-50 py-2 px-3 rounded-xl border border-rose-200">
+                    ⚠️ فَضْلاً اكْتُبِي اسْمَكِ الْجَمِيلَ أَوَّلاً لِنَبْدَأَ الرِّحْلَةَ وَنُجَهِّزَ شَهَادَتَكِ!
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="openReadingModal()" class="game-btn bg-purple-100 hover:bg-purple-200 text-purple-900 font-extrabold text-base px-6 py-4 rounded-2xl inline-flex items-center gap-2 border border-purple-300">
+                    <i class="ph-fill ph-book-open text-xl text-purple-700"></i>
+                    <span>اقْرَئِي النَّصَّ أَوَّلاً</span>
+                </button>
+                <button onclick="startGame()" class="game-btn bg-gradient-to-l from-teal-600 to-emerald-500 hover:from-teal-700 hover:to-emerald-600 text-white font-extrabold text-lg px-9 py-4 rounded-2xl inline-flex items-center gap-3">
+                    <span>ابْدَئِي التَّحَدِّي الْآنَ</span>
+                    <i class="ph-bold ph-arrow-left text-xl"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ٢. شاشة المراحل التعليمية (تُحدّث ديناميكياً لكل مرحلة من المراحل الأربع) -->
+        <section id="screen-quiz" class="hidden bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-teal-100 animate-pop">
+            <!-- ترويسة المرحلة -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+                <div>
+                    <span id="stage-badge" class="bg-teal-100 text-teal-800 text-xs font-extrabold px-3 py-1 rounded-full">الْمَرْحَلَةُ ١ مِن ٤</span>
+                    <h2 id="stage-title" class="text-xl sm:text-2xl font-black text-slate-800 mt-1.5">🔎 الْمَرْحَلَةُ الْأُولَى: الْفَهْمُ الْحَرْفِيُّ</h2>
+                </div>
+                <button onclick="openReadingModal()" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition">
+                    <i class="ph-fill ph-article text-lg text-amber-600"></i>
+                    <span>عَرْضُ نَصِّ «رَيَّانُ يَزُورُ عَمَّهُ»</span>
+                </button>
+            </div>
+
+            <!-- وصف مهارة المرحلة -->
+            <div id="stage-desc-box" class="text-slate-700 text-xs sm:text-sm mb-5 bg-teal-50/80 p-3.5 rounded-2xl border border-teal-100 font-medium leading-relaxed">
+            </div>
+
+            <!-- رقم السؤال داخل المرحلة -->
+            <div class="flex items-center justify-between mb-3">
+                <span id="question-counter" class="text-xs font-extrabold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">
+                    السُّؤَالُ ١ مِن ٤
+                </span>
+                <span id="question-skill-tag" class="text-xs font-bold text-slate-500"></span>
+            </div>
+
+            <!-- نص السؤال -->
+            <div class="bg-slate-50/90 border-2 border-slate-200/80 rounded-2xl p-4 sm:p-5 mb-5">
+                <h3 id="question-text" class="text-base sm:text-lg font-extrabold text-slate-800 leading-loose"></h3>
+            </div>
+
+            <!-- خيارات الإجابة -->
+            <div id="options-container" class="space-y-3"></div>
+        </section>
+
+        <!-- ٣. شاشة التقرير النهائي وشهادة التقدير -->
+        <section id="screen-report" class="hidden animate-pop space-y-6">
+            <div id="certificate-card" class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-double border-teal-600 relative overflow-hidden">
+                <!-- زخارف الزوايا -->
+                <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-teal-200/50 to-transparent rounded-bl-full"></div>
+                <div class="absolute bottom-0 left-0 w-28 h-28 bg-gradient-to-tr from-purple-200/50 to-transparent rounded-tr-full"></div>
+
+                <!-- ترويسة الشهادة الرسمية -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-4 mb-5 text-xs sm:text-sm font-extrabold text-teal-900">
+                    <div class="flex items-center gap-2 bg-teal-50 px-3.5 py-1.5 rounded-xl border border-teal-200">
+                        <span>🏫</span>
+                        <span>الْمَدْرَسَةُ: الابْتِدَائِيَّةُ ٤٠٤</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-purple-50 text-purple-900 px-3.5 py-1.5 rounded-xl border border-purple-200">
+                        <span>📚</span>
+                        <span>لُغَتِي الْجَمِيلَةُ • الصَّفُّ السَّادِسُ</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-teal-50 px-3.5 py-1.5 rounded-xl border border-teal-200">
+                        <span>📅</span>
+                        <span id="report-date">التَّارِيخُ: --/--/----</span>
+                    </div>
+                </div>
+
+                <!-- عنوان الشهادة واسم الطالبة -->
+                <div class="text-center border-b-2 border-teal-100 pb-6 mb-6">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-amber-300 to-yellow-500 text-white text-4xl shadow-lg mb-3">
+                        👑
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-teal-700 mb-1">شَهَادَةُ تَمَيُّزٍ فِي الْفَهْمِ الْقِرَائِيِّ</h2>
+                    <p class="text-slate-500 text-sm font-bold">تَحْلِيلُ نَصِّ «رَيَّانُ يَزُورُ عَمَّهُ» (صَفْحَةُ ١٤٥)</p>
+
+                    <div class="mt-4 bg-gradient-to-l from-teal-50 via-emerald-50 to-teal-50 py-3.5 px-8 rounded-2xl inline-block border-2 border-teal-200">
+                        <p class="text-xs text-slate-500 font-bold">تُهْنِئُ مَدْرَسَةُ الابْتِدَائِيَّةِ ٤٠٤ الطَّالِبَةَ الْمُبْدِعَةَ:</p>
+                        <h3 id="report-student-name" class="text-2xl sm:text-3xl font-black text-teal-800 mt-1">مُبْدِعَةُ الْمُسْتَقْبَلِ</h3>
+                        <p id="report-student-class" class="hidden text-xs font-extrabold text-purple-700 mt-1">الْفَصْلُ: السَّادِسُ</p>
+                    </div>
+                </div>
+
+                <!-- ملخص الدرجات -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 text-center">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-amber-800 block mb-1">الدَّرَجَةُ النِّهَائِيَّةُ</span>
+                        <span id="report-total-score" class="text-3xl font-black text-amber-600">٠ / ١٠٠</span>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-teal-800 block mb-1">نِسْبَةُ الْإِتْقَانِ الْعَامِّ</span>
+                        <span id="report-percentage" class="text-3xl font-black text-teal-700">٠٪</span>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-purple-800 block mb-1">اللَّقَبُ الْمُكْتَسَبُ</span>
+                        <span id="report-badge" class="text-lg font-black text-purple-700 block mt-1">قَارِئَةٌ وَاعِدَةٌ 🌟</span>
+                    </div>
+                </div>
+
+                <!-- التحليل التفصيلي لمستويات الفهم القرائي الأربعة -->
+                <div class="mb-6">
+                    <h4 class="font-extrabold text-slate-800 text-base sm:text-lg mb-4 flex items-center gap-2">
+                        <i class="ph-fill ph-chart-bar text-teal-600"></i>
+                        <span>التَّقْرِيرُ التَّفْصِيلِيُّ لِمُسْتَوَيَاتِ الْفَهْمِ الْقِرَائِيِّ الْأَرْبَعَةِ:</span>
+                    </h4>
+                    <div class="space-y-3.5 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80" id="skills-breakdown"></div>
+                </div>
+
+                <!-- التوجيه التربوي -->
+                <div class="bg-purple-50/90 border-r-4 border-purple-600 p-4 rounded-xl mb-6">
+                    <h4 class="font-extrabold text-purple-950 text-sm mb-1 flex items-center gap-1.5">
+                        <i class="ph-fill ph-lightbulb text-amber-500 text-lg"></i>
+                        <span>التَّوْجِيهُ التَّرْبَوِيُّ وَمُلَاحَظَاتُ الْمُعَلِّمَةِ:</span>
+                    </h4>
+                    <p id="report-feedback-text" class="text-sm text-slate-700 leading-relaxed font-medium"></p>
+                </div>
+
+                <!-- تذييل الشهادة والتوقيع -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t-2 border-dashed border-teal-200 text-center sm:text-right">
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold">الْجِهَةُ التَّعْلِيمِيَّةُ:</p>
+                        <p class="text-sm sm:text-base font-black text-slate-800">الْمَدْرَسَةُ الابْتِدَائِيَّةُ ٤٠٤</p>
+                    </div>
+                    <div class="bg-teal-50 px-6 py-2.5 rounded-2xl border border-teal-200 text-center">
+                        <p class="text-xs text-teal-700 font-bold">إِعْدَادُ وَتَقْيِيمُ مُعَلِّمَةِ الْمَادَّةِ:</p>
+                        <p class="text-base sm:text-lg font-black text-teal-900">أ. أَمِيرَةُ الْمُوسَى</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الطباعة والإعادة -->
+            <div class="flex flex-wrap items-center justify-center gap-4 no-print">
+                <button onclick="window.print()" class="game-btn bg-purple-700 hover:bg-purple-800 text-white font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2">
+                    <i class="ph-bold ph-printer text-xl"></i>
+                    <span>طِبَاعَةُ / حِفْظُ الشَّهَادَةِ (PDF)</span>
+                </button>
+                <button onclick="resetGame()" class="game-btn bg-gradient-to-l from-teal-600 to-emerald-500 hover:from-teal-700 hover:to-emerald-600 text-white font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2">
+                    <i class="ph-bold ph-arrow-counter-clockwise text-xl"></i>
+                    <span>إِعَادَةُ الرِّحْلَةِ الْقِرَائِيَّةِ</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة عرض النص القرائي الكامل (متاحة في أي وقت) -->
+    <div id="reading-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 no-print">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-teal-200 animate-pop overflow-hidden">
+            <!-- رأس النافذة -->
+            <div class="bg-gradient-to-l from-teal-700 to-emerald-600 text-white p-4 sm:p-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl sm:text-3xl">📖</span>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black">نَصُّ الْقِرَاءَةِ: رَيَّانُ يَزُورُ عَمَّهُ</h3>
+                        <p class="text-xs text-teal-100 font-bold">لُغَتِي الْجَمِيلَةُ • الصَّفُّ السَّادِسُ الابْتِدَائِيُّ • صَفْحَةُ ١٤٥</p>
+                    </div>
+                </div>
+                <button onclick="closeReadingModal()" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition" title="إِغْلَاقُ النَّافِذَةِ">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- محتوى النص القرائي مضبوطاً بالشكل -->
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-4 bg-amber-50/30 text-slate-800 reading-passage text-justify font-medium">
+                <p>
+                    فِي يَوْمِ الْجُمُعَةِ الْمُبَارَكِ، اصْطَحَبَ الْوَالِدُ ابْنَهُ <strong>رَيَّانَ</strong> لِزِيَارَةِ عَمِّهِ <strong>سَالِمٍ</strong> الَّذِي يَسْكُنُ فِي حَيٍّ هَادِئٍ بِأَطْرَافِ الْمَدِينَةِ؛ اطْمِئْنَاناً عَلَى صِحَّتِهِ وَصِلَةً لِلرَّحِمِ الَّتِي أَوْصَى بِهَا دِينُنَا الْحَنِيفُ.
+                </p>
+                <p>
+                    اسْتَقْبَلَ الْعَمُّ سَالِمٌ ضَيْفَيْهِ بِحَفَاوَةٍ بَالِغَةٍ وَابْتِسَامَةٍ دَافِئَةٍ تَعْلُو وَجْهَهُ الْبَشُوشَ، وَرَحَّبَ بِرَيَّانَ قَائِلاً: «أَهْلاً بِكَ يَا بُنَيَّ، لَقَدْ أَنَرْتَ بَيْتَنَا بِزِيَارَتِكَ!». ثُمَّ قَدَّمَ لَهُمَا الْقَهْوَةَ الْعَرَبِيَّةَ وَالتَّمْرَ الْفَاخِرَ إِكْرَاماً لَهُمَا.
+                </p>
+                <p>
+                    تَجَوَّلَ رَيَّانُ مَعَ عَمِّهِ فِي فِنَاءِ الْمَنْزِلِ الْفَسِيحِ، فَأَعْجَبَتْهُ حَدِيقَتُهُ الْمُنَسَّقَةُ الَّتِي تَزْخَرُ بِأَشْجَارِ النَّخِيلِ وَالزُّهُورِ الْعَطِرَةِ، كَمَا لَفَتَ انْتِبَاهَهُ رُكْنٌ خَاصٌّ يَضُمُّ مَكْتَبَةً عَامِرَةً بِالْكُتُبِ التَّارِيخِيَّةِ وَالْقِصَصِ الْأَدَبِيَّةِ. فَسَأَلَ رَيَّانُ عَمَّهُ بِشَغَفٍ: «كَيْفَ اسْتَطَعْتَ يَا عَمِّي الْعِنَايَةَ بِهَذِهِ الْحَدِيقَةِ الْجَمِيلَةِ وَقِرَاءَةَ كُلِّ هَذِهِ الْكُتُبِ؟».
+                </p>
+                <p>
+                    ابْتَسَمَ الْعَمُّ سَالِمٌ وَأَجَابَ بِحِكْمَةٍ: «تَنْظِيمُ الْوَقْتِ يَا رَيَّانُ هُوَ سِرُّ النَّجَاحِ؛ فَلِلْعَمَلِ وَقْتٌ، وَلِلْقِرَاءَةِ وَقْتٌ، وَلِصِلَةِ الْأَرْحَامِ وَقْتٌ. وَالْإِنْسَانُ الَّذِي يُحْسِنُ اسْتِثْمَارَ وَقْتِهِ يَجْنِي ثِمَارَ الْعِلْمِ وَالْخَيْرِ فِي حَيَاتِهِ».
+                </p>
+                <p>
+                    عَادَ رَيَّانُ إِلَى مَنْزِلِهِ مَسْرُوراً بِمَا شَاهَدَهُ وَسَمِعَهُ، وَقَدْ عَزَمَ عَلَى تَنْظِيمِ وَقْتِهِ بَيْنَ الْمُذَاكَرَةِ وَالْقِرَاءَةِ وَزِيَارَةِ أَقَارِبِهِ، مُدْرِكاً أَنَّ صِلَةَ الرَّحِمِ تَجْلِبُ الْبَرَكَةَ وَالْمَحَبَّةَ بَيْنَ النَّاسِ.
+                </p>
+            </div>
+
+            <!-- تذييل نافذة النص -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeReadingModal()" class="game-btn bg-teal-600 hover:bg-teal-700 text-white font-extrabold px-6 py-2.5 rounded-xl">
+                    فَهِمْتُ النَّصَّ، عَوْدَةٌ إِلَى الْأَسْئِلَةِ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة التغذية الراجعة الفورية بعد كل سؤال -->
+    <div id="feedback-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-2 border-teal-100 animate-pop">
+            <div id="feedback-icon" class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-4xl mb-3">🌟</div>
+            <h3 id="feedback-title" class="text-xl font-black mb-2 text-slate-800">إِجَابَةٌ رَائِعَةٌ!</h3>
+            <p id="feedback-message" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 font-medium"></p>
+            <button id="feedback-next-btn" onclick="closeFeedbackModal()" class="game-btn w-full bg-gradient-to-l from-teal-600 to-emerald-500 text-white font-extrabold py-3.5 rounded-2xl">
+                مُتَابَعَةُ الرِّحْلَةِ
+            </button>
+        </div>
+    </div>
+
+    <footer class="text-center text-xs text-slate-500 mt-6 no-print font-bold">
+        رِحْلَةُ الْفَهْمِ الْقِرَائِيِّ • الْمَدْرَسَةُ: الابْتِدَائِيَّةُ ٤٠٤ • إِعْدَادُ الْمُعَلِّمَةِ: أَمِيرَةُ الْمُوسَى
+    </footer>
+
+    <script>
+        // دالة تحويل الأرقام الإنجليزية إلى أرقام عربية مشرقية (١، ٢، ٣...)
+        function toArabicDigits(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).replace(/\d/g, d => arabicDigits[d]);
+        }
+
+        // نظام الصوت المدمج عبر Web Audio API
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, type, startTime, duration, volume = 0.14) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(volume, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                if (type === 'correct') {
+                    playTone(523.25, 'sine', now, 0.14, 0.15);
+                    playTone(659.25, 'sine', now + 0.08, 0.14, 0.15);
+                    playTone(783.99, 'sine', now + 0.16, 0.24, 0.18);
+                } else if (type === 'wrong') {
+                    playTone(220.00, 'triangle', now, 0.18, 0.15);
+                    playTone(164.81, 'triangle', now + 0.14, 0.24, 0.15);
+                } else if (type === 'click') {
+                    playTone(440.00, 'sine', now, 0.05, 0.07);
+                } else if (type === 'stageUp') {
+                    playTone(587.33, 'sine', now, 0.12, 0.15);
+                    playTone(783.99, 'sine', now + 0.1, 0.14, 0.15);
+                    playTone(987.77, 'sine', now + 0.2, 0.28, 0.18);
+                } else if (type === 'win') {
+                    playTone(523.25, 'triangle', now, 0.15, 0.18);
+                    playTone(659.25, 'triangle', now + 0.12, 0.15, 0.18);
+                    playTone(783.99, 'triangle', now + 0.24, 0.15, 0.18);
+                    playTone(1046.50, 'triangle', now + 0.36, 0.45, 0.22);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'ph-fill ph-speaker-high text-xl' : 'ph-fill ph-speaker-slash text-xl text-slate-400';
+        }
+
+        function openReadingModal() {
+            playSound('click');
+            document.getElementById('reading-modal').classList.remove('hidden');
+        }
+
+        function closeReadingModal() {
+            playSound('click');
+            document.getElementById('reading-modal').classList.add('hidden');
+        }
+
+        // بيانات المراحل الأربعة (١٦ سؤالاً = ١٠٠ نقطة موزعة بالتساوي: ٢٥ نقطة لكل مستوى فهم)
+        const stagesData = [
+            {
+                id: 'literal',
+                stageNum: 1,
+                badge: 'الْمَرْحَلَةُ ١ مِن ٤',
+                title: '🔎 الْمَرْحَلَةُ الْأُولَى: الْفَهْمُ الْحَرْفِيُّ',
+                description: 'تَقِيسُ هَذِهِ الْمَرْحَلَةُ قُدْرَتَكِ عَلَى اسْتِخْرَاجِ الْمَعْلُومَاتِ وَالْأَحْدَاثِ وَالشَّخْصِيَّاتِ الْمَذْكُورَةِ صَرَاحَةً فِي نَصِّ «رَيَّانُ يَزُورُ عَمَّهُ».',
+                color: 'bg-teal-600',
+                icon: '🔎',
+                skillTitle: '١) الْفَهْمُ الْحَرْفِيُّ (اسْتِخْرَاجُ الْمَعْلُومَاتِ الْمُبَاشِرَةِ)',
+                questions: [
+                    {
+                        tag: 'تَحْدِيدُ الزَّمَانِ وَالشَّخْصِيَّاتِ',
+                        points: 6,
+                        question: 'مَتَى زَارَ رَيَّانُ وَوَالِدُهُ الْعَمَّ سَالِماً؟ وَأَيْنَ يَسْكُنُ الْعَمُّ؟',
+                        options: [
+                            'فِي يَوْمِ الْجُمُعَةِ الْمُبَارَكِ، وَيَسْكُنُ الْعَمُّ فِي حَيٍّ هَادِئٍ بِأَطْرَافِ الْمَدِينَةِ.',
+                            'فِي يَوْمِ السَّبْتِ صَبَاحاً، وَيَسْكُنُ الْعَمُّ فِي وَسَطِ الْمَدِينَةِ الْمُزْدَحِمِ.',
+                            'فِي عُطْلَةِ الصَّيْفِ، وَيَسْكُنُ الْعَمُّ فِي قَرْيَةٍ بَعِيدَةٍ عَنِ الْمَدِينَةِ.'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'أَحْسَنْتِ! وَرَدَ فِي الْفِقْرَةِ الْأُولَى صَرَاحَةً أَنَّ الزِّيَارَةَ كَانَتْ فِي يَوْمِ الْجُمُعَةِ الْمُبَارَكِ، وَأَنَّ الْعَمَّ يَسْكُنُ فِي حَيٍّ هَادِئٍ بِأَطْرَافِ الْمَدِينَةِ.'
+                    },
+                    {
+                        tag: 'تَحْدِيدُ الْأَحْدَاثِ الصَّرِيحَةِ',
+                        points: 6,
+                        question: 'بِمَاذَا أَكْرَمَ الْعَمُّ سَالِمٌ ضَيْفَيْهِ عِنْدَ اسْتِقْبَالِهِمَا؟',
+                        options: [
+                            'قَدَّمَ لَهُمَا الْعَصِيرَ الطَّازَجَ وَالْفَوَاكِهَ الْمُتَنَوِّعَةَ.',
+                            'قَدَّمَ لَهُمَا الْقَهْوَةَ الْعَرَبِيَّةَ وَالتَّمْرَ الْفَاخِرَ.',
+                            'قَدَّمَ لَهُمَا الشَّايَ الْأَخْضَرَ وَالْحَلْوَى الشَّعْبِيَّةَ.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'إِجَابَةٌ دَقِيقَةٌ! ذَكَرَ النَّصُّ أَنَّ الْعَمَّ سَالِماً قَدَّمَ لَهُمَا الْقَهْوَةَ الْعَرَبِيَّةَ وَالتَّمْرَ الْفَاخِرَ إِكْرَاماً لَهُمَا.'
+                    },
+                    {
+                        tag: 'تَفَاصِيلُ الْمَكَانِ',
+                        points: 6,
+                        question: 'مَاذَا شَاهَدَ رَيَّانُ عِنْدَمَا تَجَوَّلَ مَعَ عَمِّهِ فِي فِنَاءِ الْمَنْزِلِ؟',
+                        options: [
+                            'مَلْعَباً كَبِيراً لِكُرَةِ الْقَدَمِ وَمَسْبَحاً وَاسِعاً.',
+                            'حَدِيقَةً مُنَسَّقَةً تَزْخَرُ بِالنَّخِيلِ وَالزُّهُورِ، وَمَكْتَبَةً عَامِرَةً بِالْكُتُبِ.',
+                            'مَزْرَعَةً لِلدَّوَاجِنِ وَحَظِيرَةً لِلْأَغْنَامِ.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'مُمْتَازٌ! لَفَتَ انْتِبَاهَ رَيَّانَ حَدِيقَةُ الْعَمِّ الْمُنَسَّقَةُ بِأَشْجَارِ النَّخِيلِ وَالزُّهُورِ، وَالْمَكْتَبَةُ الْعَامِرَةُ بِالْكُتُبِ التَّارِيخِيَّةِ وَالْقِصَصِ.'
+                    },
+                    {
+                        tag: 'الْحِوَارُ الْمُبَاشِرُ',
+                        points: 7,
+                        question: 'مَا السِّرُّ الَّذِي أَخْبَرَ بِهِ الْعَمُّ سَالِمٌ ابْنَ أَخِيهِ رَيَّانَ لِتَحْقِيقِ النَّجَاحِ؟',
+                        options: [
+                            'السَّهَرُ الطَّوِيلُ فِي قِرَاءَةِ الْقِصَصِ كُلَّ لَيْلَةٍ.',
+                            'تَنْظِيمُ الْوَقْتِ بَيْنَ الْعَمَلِ وَالْقِرَاءَةِ وَصِلَةِ الْأَرْحَامِ.',
+                            'الِاعْتِمَادُ عَلَى الْآخَرِينَ فِي رِعَايَةِ الْحَدِيقَةِ.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'رَائِعٌ! قَالَ الْعَمُّ سَالِمٌ بِحِكْمَةٍ: «تَنْظِيمُ الْوَقْتِ يَا رَيَّانُ هُوَ سِرُّ النَّجَاحِ».'
+                    }
+                ]
+            },
+            {
+                id: 'inferential',
+                stageNum: 2,
+                badge: 'الْمَرْحَلَةُ ٢ مِن ٤',
+                title: '🧠 الْمَرْحَلَةُ الثَّانِيَة: الْفَهْمُ التَّفْسِيرِيُّ وَالِاسْتِنْتَاجِيُّ',
+                description: 'تَقِيسُ هَذِهِ الْمَرْحَلَةُ قُدْرَتَكِ عَلَى اسْتِنْتَاجِ مَعَانِي الْمُفْرَدَاتِ مِنَ السِّيَاقِ، وَفَهْمِ الدَّوَافِعِ وَالْمَشَاعِرِ غَيْرِ الْمُصَرَّحِ بِهَا.',
+                color: 'bg-purple-600',
+                icon: '🧠',
+                skillTitle: '٢) الْفَهْمُ التَّفْسِيرِيُّ (اسْتِنْتَاجُ الْمَعَانِي وَالدَّوَافِعِ)',
+                questions: [
+                    {
+                        tag: 'مَعَانِي الْمُفْرَدَاتِ مِنَ السِّيَاقِ',
+                        points: 6,
+                        question: 'مَا مَعْنَى كَلِمَةِ «حَفَاوَةٍ» فِي جُمْلَةِ: «اسْتَقْبَلَ الْعَمُّ سَالِمٌ ضَيْفَيْهِ بِحَفَاوَةٍ بَالِغَةٍ»؟',
+                        options: [
+                            'تَرْحِيبٍ شَدِيدٍ وَإِكْرَامٍ وَاهْتِمَامٍ.',
+                            'اسْتِغْرَابٍ وَدَهْشَةٍ مِنَ الزِّيَارَةِ.',
+                            'هُدُوءٍ وَصَمْتٍ طَوِيلٍ.'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'أَحْسَنْتِ! «الْحَفَاوَةُ» تَعْنِي الْمُبَالَغَةَ فِي التَّرْحِيبِ وَالْإِكْرَامِ وَإِظْهَارِ السُّرُورِ بِالضَّيْفِ.'
+                    },
+                    {
+                        tag: 'فَهْمُ الْمُفْرَدَاتِ السِّيَاقِيَّةِ',
+                        points: 6,
+                        question: 'مَا الْمَقْصُودُ بِكَلِمَةِ «تَزْخَرُ» فِي عِبَارَةِ: «حَدِيقَتُهُ الْمُنَسَّقَةُ الَّتِي تَزْخَرُ بِأَشْجَارِ النَّخِيلِ وَالزُّهُورِ»؟',
+                        options: [
+                            'تَخْلُو وَتَفْتَقِرُ إِلَى النَّبَاتَاتِ.',
+                            'تَمْتَلِئُ وَتَفِيضُ بِكَثْرَةٍ وَجَمَالٍ.',
+                            'تَحْتَاجُ إِلَى السَّقْيِ الْمُسْتَمِرِّ.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'إِجَابَةٌ صَحِيحَةٌ! «تَزْخَرُ» أَيْ تَمْتَلِئُ وَتَزْدَانُ بِكَثْرَةِ الْأَشْجَارِ وَالزُّهُورِ.'
+                    },
+                    {
+                        tag: 'اسْتِنْتَاجُ صِفَاتِ الشَّخْصِيَّةِ',
+                        points: 6,
+                        question: 'مَا الصِّفَةُ الَّتِي نَسْتَنْتِجُهَا لِلْعَمِّ سَالِمٍ مِنْ وُجُودِ مَكْتَبَةٍ عَامِرَةٍ بِالْكُتُبِ فِي مَنْزِلِهِ؟',
+                        options: [
+                            'أَنَّهُ يَعْمَلُ بَائِعاً فِي مَكْتَبَةٍ تِجَارِيَّةٍ.',
+                            'أَنَّهُ شَخْصٌ مُثَقَّفٌ وَمُحِبٌّ لِلْقِرَاءَةِ وَالِاطِّلَاعِ.',
+                            'أَنَّهُ يَجْمَعُ الْكُتُبَ لِلزِّينَةِ فَقَطْ دُونَ قِرَاءَتِهَا.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'اسْتِنْتَاجٌ ذَكِيٌّ! اهْتِمَامُ الْعَمِّ بِالْمَكْتَبَةِ وَتَخْصِيصُهُ وَقْتاً يَوْمِيّاً لِلْقِرَاءَةِ يَدُلُّ عَلَى ثَقَافَتِهِ وَحُبِّهِ لِلْعِلْمِ.'
+                    },
+                    {
+                        tag: 'فَهْمُ الدَّوَافِعِ وَالْعَلَاقَاتِ السَّبَبِيَّةِ',
+                        points: 7,
+                        question: 'لِمَاذَا سَأَلَ رَيَّانُ عَمَّهُ «بِشَغَفٍ» عَنْ كَيْفِيَّةِ الْعِنَايَةِ بِالْحَدِيقَةِ وَقِرَاءَةِ الْكُتُبِ؟',
+                        options: [
+                            'لِأَنَّهُ انْبَهَرَ بِجَمْعِ عَمِّهِ بَيْنَ الْعَمَلِ الْيَدَوِيِّ وَالثَّقَافَةِ، فَأَرَادَ تَعَلُّمَ طَرِيقَتِهِ.',
+                            'لِأَنَّهُ كَانَ يَشْعُرُ بِالْمَلَلِ وَيُرِيدُ إِنْهَاءَ الزِّيَارَةِ سَرِيعاً.',
+                            'لِأَنَّ وَالِدَهُ طَلَبَ مِنْهُ أَنْ يَسْأَلَ هَذَا السُّؤَالَ.'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'مُبْدِعَةٌ! شَغَفُ رَيَّانَ يَعْكِسُ إِعْجَابَهُ بِتَوَازُنِ حَيَاةِ عَمِّهِ وَرَغْبَتَهُ الصَّادِقَةَ فِي الِاقْتِدَاءِ بِهِ.'
+                    }
+                ]
+            },
+            {
+                id: 'applied',
+                stageNum: 3,
+                badge: 'الْمَرْحَلَةُ ٣ مِن ٤',
+                title: '🌱 الْمَرْحَلَةُ الثَّالِثَة: الْفَهْمُ التَّطْبِيقِيُّ وَالتَّحْلِيلِيُّ',
+                description: 'تَقِيسُ هَذِهِ الْمَرْحَلَةُ قُدْرَتَكِ عَلَى اسْتِخْلَاصِ الْقِيَمِ وَالدُّرُوسِ الْمُسْتَفَادَةِ مِنَ النَّصِّ، وَتَطْبِيقِهَا فِي مَوَاقِفَ حَيَاتِيَّةٍ جَدِيدَةٍ.',
+                color: 'bg-amber-500',
+                icon: '🌱',
+                skillTitle: '٣) الْفَهْمُ التَّطْبِيقِيُّ (رَبْطُ الْقِيَمِ بِالْحَيَاةِ الْوَاقِعِيَّةِ)',
+                questions: [
+                    {
+                        tag: 'اسْتِخْلَاصُ الْقِيَمِ الْإِسْلَامِيَّةِ',
+                        points: 6,
+                        question: 'مَا الْقِيمَتَانِ الْأَسَاسِيَّتَانِ اللَّتَانِ يَغْرِسُهُمَا هَذَا النَّصُّ فِي نُفُوسِ الطَّالِبَاتِ؟',
+                        options: [
+                            'صِلَةُ الرَّحِمِ وَإِكْرَامُ الضَّيْفِ، وَحُسْنُ تَنْظِيمِ الْوَقْتِ.',
+                            'السَّفَرُ الطَّوِيلُ وَجَمْعُ الْأَمْوَالِ.',
+                            'تَرْكُ اللَّعِبِ نِهَائِيّاً وَالْجُلُوسُ فِي الْحَدِيقَةِ.'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'أَحْسَنْتِ! يَجْمَعُ النَّصُّ بَيْنَ قِيمَةٍ اجْتِمَاعِيَّةٍ دِينِيَّةٍ (صِلَةُ الرَّحِمِ وَحُسْنُ الضِّيَافَةِ) وَمَهَارَةٍ حَيَاتِيَّةٍ (تَنْظِيمُ الْوَقْتِ).'
+                    },
+                    {
+                        tag: 'التَّطْبِيقُ فِي مَوْقِفٍ جَدِيدٍ',
+                        points: 6,
+                        question: 'تَشْكُو صَدِيقَتُكِ «سَارَةُ» مِنْ أَنَّهَا لَا تَجِدُ وَقْتاً لِلْقِرَاءَةِ بِسَبَبِ كَثْرَةِ الْوَاجِبَاتِ الْمَدْرَسِيَّةِ. بِمَاذَا تَنْصَحِينَهَا مِنْ خِلَالِ مَا تَعَلَّمْتِهِ مِنَ الْعَمِّ سَالِمٍ؟',
+                        options: [
+                            'أَنْ تَتْرُكَ الْقِرَاءَةَ تَمَاماً حَتَّى تَكْبُرَ.',
+                            'أَنْ تَضَعَ جَدْوَلاً يَوْمِيّاً لِتَنْظِيمِ وَقْتِهَا، فَتُخَصِّصَ وَقْتاً لِلْمُذَاكَرَةِ وَوَقْتاً قَصِيراً لِلْقِرَاءَةِ.',
+                            'أَنْ تَسْهَرَ طَوَالَ اللَّيْلِ دُونَ نَوْمٍ لِإِنْهَاءِ كُلِّ أَعْمَالِهَا.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'تَطْبِيقٌ رَائِعٌ! تَنْظِيمُ الْوَقْتِ يُتِيحُ لِلْإِنْسَانِ إِنْجَازَ مَهَامِّهِ الدِّرَاسِيَّةِ وَالِاسْتِمْتَاعَ بِهِوَايَاتِهِ الْمُفِيدَةِ مَعاً.'
+                    },
+                    {
+                        tag: 'تَطْبِيقُ آدَابِ الزِّيَارَةِ وَالضِّيَافَةِ',
+                        points: 6,
+                        question: 'إِذَا زَارَكِ أَحَدُ أَقَارِبِكِ فِي مَنْزِلِكُمْ، فَمَا السُّلُوكُ الَّذِي يُحَاكِي تَصَرُّفَ الْعَمِّ سَالِمٍ فِي النَّصِّ؟',
+                        options: [
+                            'الِانْشِغَالُ بِالْهَاتِفِ وَعَدَمُ الْحَدِيثِ مَعَهُ.',
+                            'اسْتِقْبَالُهُ بِابْتِسَامَةٍ وَتَرْحِيبٍ جَمِيلٍ، وَتَقْدِيمُ الضِّيَافَةِ لَهُ بِبَشَاشَةٍ.',
+                            'الْبَقَاءُ فِي الْغُرْفَةِ وَعَدَمُ الْخُرُوجِ لِلسَّلَامِ عَلَيْهِ.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'مُمْتَازٌ! الْبَشَاشَةُ وَحُسْنُ الِاسْتِقْبَالِ وَإِكْرَامُ الضَّيْفِ مِنْ أَجْمَلِ الْآدَابِ الْإِسْلَامِيَّةِ الَّتِي ظَهَرَتْ فِي النَّصِّ.'
+                    },
+                    {
+                        tag: 'تَحْلِيلُ أَثَرِ الزِّيَارَةِ',
+                        points: 7,
+                        question: 'كَيْفَ انْعَكَسَتْ هَذِهِ الزِّيَارَةُ عَلَى سُلُوكِ رَيَّانَ بَعْدَ عَوْدَتِهِ إِلَى مَنْزِلِهِ؟',
+                        options: [
+                            'عَزَمَ عَلَى تَنْظِيمِ وَقْتِهِ بَيْنَ الْمُذَاكَرَةِ وَالْقِرَاءَةِ وَزِيَارَةِ أَقَارِبِهِ.',
+                            'طَلَبَ مِنْ وَالِدِهِ شِرَاءَ مَنْزِلٍ جَدِيدٍ فَوْراً.',
+                            'قَرَّرَ أَلَّا يَزُورَ أَقَارِبَهُ مَرَّةً أُخْرَى.'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'صَحِيحٌ! الزِّيَارَاتُ الْعَائِلِيَّةُ الْهَادِفَةُ تَمْنَحُ الْأَبْنَاءَ الْقُدْوَةَ الْحَسَنَةَ وَتُحَفِّزُهُمْ عَلَى تَطْوِيرِ أَنْفُسِهِمْ.'
+                    }
+                ]
+            },
+            {
+                id: 'critical',
+                stageNum: 4,
+                badge: 'الْمَرْحَلَةُ ٤ مِن ٤ (الْأَخِيرَةُ)',
+                title: '⚖️ الْمَرْحَلَةُ الرَّابِعَةُ: الْفَهْمُ النَّقْدِيُّ وَالْإِبْدَاعِيُّ',
+                description: 'تَقِيسُ هَذِهِ الْمَرْحَلَةُ مَهَارَاتِ التَّفْكِيرِ الْعُلْيَا: التَّمْيِيزَ بَيْنَ الْحَقِيقَةِ وَالرَّأْيِ، وَتَقْيِيمَ تَصَرُّفَاتِ الشَّخْصِيَّاتِ، وَاخْتِيَارَ الْعَنَاوِينِ الْإِبْدَاعِيَّةِ الْمُعَلَّلَةِ.',
+                color: 'bg-rose-500',
+                icon: '⚖️',
+                skillTitle: '٤) الْفَهْمُ النَّقْدِيُّ وَالْإِبْدَاعِيُّ (التَّقْيِيمُ وَالتَّمْيِيزُ)',
+                questions: [
+                    {
+                        tag: 'التَّمْيِيزُ بَيْنَ الْحَقِيقَةِ وَالرَّأْيِ',
+                        points: 6,
+                        question: 'أَيٌّ مِنَ الْجُمَلِ التَّالِيَةِ تُمَثِّلُ «رَأْياً» وَلَيْسَتْ «حَقِيقَةً» مُجَرَّدَةً؟',
+                        options: [
+                            'زَارَ رَيَّانُ وَوَالِدُهُ الْعَمَّ سَالِماً يَوْمَ الْجُمُعَةِ.',
+                            'حَدِيقَةُ الْعَمِّ سَالِمٍ هِيَ أَجْمَلُ حَدِيقَةٍ فِي الْعَالَمِ كُلِّهِ.',
+                            'تَضُمُّ مَكْتَبَةُ الْعَمِّ سَالِمٍ كُتُباً تَارِيخِيَّةً وَقِصَصاً أَدَبِيَّةً.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'تَمْيِيزٌ دَقِيقٌ! وَصْفُ الْحَدِيقَةِ بِأَنَّهَا «أَجْمَلُ حَدِيقَةٍ فِي الْعَالَمِ» هُوَ رَأْيٌ شَخْصِيٌّ يَخْتَلِفُ فِيهِ النَّاسُ، أَمَّا الْبَقِيَّةُ فَحَقَائِقُ وَرَدَتْ فِي النَّصِّ.'
+                    },
+                    {
+                        tag: 'تَقْيِيمُ مَوْقِفِ الْوَالِدِ',
+                        points: 6,
+                        question: 'اصْطِحَابُ الْوَالِدِ لِابْنِهِ رَيَّانَ عِنْدَ زِيَارَةِ عَمِّهِ يُعَدُّ تَصَرُّفاً تَرْبَوِيّاً نَاجِحاً؛ مَا التَّعْلِيلُ الْأَدَقُّ لِذَلِكَ؟',
+                        options: [
+                            'لِأَنَّ الْوَالِدَ لَا يَعْرِفُ الطَّرِيقَ إِلَى مَنْزِلِ الْعَمِّ بِمُفْرَدِهِ.',
+                            'لِأَنَّ التَّرْبِيَةَ بِالْقُدْوَةِ الْعَمَلِيَّةِ تُعَلِّمُ الْأَبْنَاءَ صِلَةَ الرَّحِمِ وَآدَابَ الْمَجَالِسِ بِشَكْلٍ مُبَاشِرٍ.',
+                            'لِأَنَّ رَيَّانَ كَانَ يُرِيدُ قَطْفَ الزُّهُورِ مِنَ الْحَدِيقَةِ.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'تَحْلِيلٌ نَقْدِيٌّ مُمْتَازٌ! مُمَارَسَةُ السُّلُوكِ الْإِيجَابِيِّ أَمَامَ الْأَبْنَاءِ (التَّرْبِيَةُ بِالْقُدْوَةِ) أَقْوَى أَثَراً مِنَ النَّصِيحَةِ الْمُجَرَّدَةِ.'
+                    },
+                    {
+                        tag: 'اقْتِرَاحُ عُنْوَانٍ إِبْدَاعِيٍّ مُعَلَّلٍ',
+                        points: 6,
+                        question: 'لَوْ طُلِبَ مِنْكِ اقْتِرَاحُ عُنْوَانٍ آخَرَ يَشْمَلُ الْفِكْرَةَ الْعَامَّةَ وَالْقِيمَةَ الْأَسَاسِيَّةَ لِلنَّصِّ، فَأَيُّ الْعَنَاوِينِ الْآتِيَةِ هُوَ الْأَنْسَبُ؟',
+                        options: [
+                            '«زِيَارَةٌ تَجْمَعُ بَيْنَ صِلَةِ الرَّحِمِ وَحِكْمَةِ تَنْظِيمِ الْوَقْتِ»',
+                            '«أَنْوَاعُ النَّخِيلِ وَالزُّهُورِ فِي الْمَدِينَةِ»',
+                            '«طَرِيقَةُ إِعْدَادِ الْقَهْوَةِ الْعَرَبِيَّةِ»'
+                        ],
+                        correctIndex: 0,
+                        explanation: 'اخْتِيَارٌ إِبْدَاعِيٌّ! الْعُنْوَانُ الْجَيِّدُ يَجْمَعُ بَيْنَ الْحَدَثِ الرَّئِيسِ (الزِّيَارَةُ وَصِلَةُ الرَّحِمِ) وَالْقِيمَةِ الْمُسْتَفَادَةِ (تَنْظِيمُ الْوَقْتِ).'
+                    },
+                    {
+                        tag: 'نَقْدُ السُّلُوكِيَّاتِ الْبَدِيلَةِ',
+                        points: 7,
+                        question: 'تَخَيَّلِي أَنَّ رَيَّانَ انْشَغَلَ بِلُعْبَةٍ إِلِكْتُرُونِيَّةٍ طَوَالَ فَتْرَةِ الزِّيَارَةِ وَلَمْ يُحَاوِرْ عَمَّهُ؛ مَا الَّذِي كَانَ سَيَخْسَرُهُ؟',
+                        options: [
+                            'لَنْ يَخْسَرَ شَيْئاً؛ لِأَنَّ الْأَلْعَابَ الْإِلِكْتُرُونِيَّةَ أَهَمُّ مِنَ الْحَدِيثِ مَعَ الْكِبَارِ.',
+                            'سَيَخْسَرُ مُتْعَةَ التَّوَاصُلِ الْإِنْسَانِيِّ، وَالِاسْتِفَادَةَ مِنْ خِبْرَةِ عَمِّهِ وَحِكْمَتِهِ، وَيُخِلُّ بِآدَابِ الضِّيَافَةِ.',
+                            'سَيَخْسَرُ تَنَاوُلَ التَّمْرِ وَالْقَهْوَةِ فَقَطْ.'
+                        ],
+                        correctIndex: 1,
+                        explanation: 'رُؤْيَةٌ نَقْدِيَّةٌ نَاضِجَةٌ! الْحِوَارُ مَعَ الْكِبَارِ وَالِاسْتِمَاعُ لِخِبْرَاتِهِمْ كَنْزٌ مَعْرِفِيٌّ وَاجْتِمَاعِيٌّ لَا تُعَوِّضُهُ الْأَجْهِزَةُ الْإِلِكْتُرُونِيَّةُ.'
+                    }
+                ]
+            }
+        ];
+
+        // حالة اللعبة
+        const gameState = {
+            studentName: '',
+            studentClass: '',
+            score: 0,
+            currentStageIdx: 0,
+            currentQuestionIdx: 0,
+            skills: {
+                literal: { name: '١) الْفَهْمُ الْحَرْفِيُّ (اسْتِخْرَاجُ الْمَعْلُومَاتِ)', earned: 0, total: 25, icon: '🔎', color: 'bg-teal-600' },
+                inferential: { name: '٢) الْفَهْمُ التَّفْسِيرِيُّ (اسْتِنْتَاجُ الْمَعَانِي وَالدَّوَافِعِ)', earned: 0, total: 25, icon: '🧠', color: 'bg-purple-600' },
+                applied: { name: '٣) الْفَهْمُ التَّطْبِيقِيُّ (رَبْطُ الْقِيَمِ بِالْحَيَاةِ)', earned: 0, total: 25, icon: '🌱', color: 'bg-amber-500' },
+                critical: { name: '٤) الْفَهْمُ النَّقْدِيُّ وَالْإِبْدَاعِيُّ (التَّقْيِيمُ وَالتَّمْيِيزُ)', earned: 0, total: 25, icon: '⚖️', color: 'bg-rose-500' }
+            },
+            onFeedbackClose: null
+        };
+
+        function showScreen(screenId) {
+            ['screen-welcome', 'screen-quiz', 'screen-report'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHeader() {
+            const header = document.getElementById('game-header');
+            header.classList.remove('hidden');
+
+            const stage = stagesData[gameState.currentStageIdx];
+            const classLabel = gameState.studentClass ? ` (${gameState.studentClass})` : '';
+            document.getElementById('header-student-name').textContent = `الْبَطَلَةُ: ${gameState.studentName}${classLabel}`;
+            document.getElementById('header-stage-title').textContent = stage.title;
+
+            // حساب نسبة التقدم الكلية من ١٦ سؤالاً
+            const totalQuestions = 16;
+            const completedQuestions = (gameState.currentStageIdx * 4) + gameState.currentQuestionIdx;
+            const progressPercent = Math.round(((completedQuestions + 1) / totalQuestions) * 100);
+
+            document.getElementById('progress-text').textContent = `${toArabicDigits(progressPercent)}٪`;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('progress-bar-mobile').style.width = `${progressPercent}%`;
+            document.getElementById('score-display').textContent = toArabicDigits(gameState.score);
+        }
+
+        function startGame() {
+            const inputName = document.getElementById('student-name-input').value.trim();
+            const inputClass = document.getElementById('student-class-input').value.trim();
+
+            if (!inputName) {
+                playSound('wrong');
+                const errEl = document.getElementById('name-error-msg');
+                errEl.classList.remove('hidden');
+                document.getElementById('student-name-input').focus();
+                return;
+            }
+
+            playSound('click');
+            gameState.studentName = inputName;
+            gameState.studentClass = inputClass;
+            gameState.score = 0;
+            gameState.currentStageIdx = 0;
+            gameState.currentQuestionIdx = 0;
+
+            Object.keys(gameState.skills).forEach(k => {
+                gameState.skills[k].earned = 0;
+            });
+
+            showScreen('screen-quiz');
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            updateHeader();
+
+            const stage = stagesData[gameState.currentStageIdx];
+            const q = stage.questions[gameState.currentQuestionIdx];
+
+            document.getElementById('stage-badge').textContent = stage.badge;
+            document.getElementById('stage-title').textContent = stage.title;
+            document.getElementById('stage-desc-box').textContent = stage.description;
+
+            document.getElementById('question-counter').textContent = `السُّؤَالُ ${toArabicDigits(gameState.currentQuestionIdx + 1)} مِن ${toArabicDigits(stage.questions.length)}`;
+            document.getElementById('question-skill-tag').textContent = `📌 ${q.tag} (${toArabicDigits(q.points)} نِقَاطٍ)`;
+            document.getElementById('question-text').textContent = q.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50/70 transition font-bold text-slate-800 text-sm sm:text-base flex items-center gap-3.5 shadow-xs';
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center font-black shrink-0 text-base">${letters[idx]}</span>
+                    <span class="leading-relaxed">${optText}</span>
+                `;
+                btn.onclick = () => handleAnswer(idx);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIndex) {
+            const stage = stagesData[gameState.currentStageIdx];
+            const q = stage.questions[gameState.currentQuestionIdx];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            if (isCorrect) {
+                gameState.score += q.points;
+                gameState.skills[stage.id].earned += q.points;
+                document.getElementById('score-display').textContent = toArabicDigits(gameState.score);
+            }
+
+            const titleText = isCorrect
+                ? `إِجَابَةٌ صَحِيحَةٌ وَمُبْدِعَةٌ! (+${toArabicDigits(q.points)} نِقَاطٍ)`
+                : 'مُحَاوَلَةٌ جَيِّدَةٌ، لِنَتَعَلَّمْ مَعاً!';
+
+            showFeedback(isCorrect, titleText, q.explanation, () => {
+                gameState.currentQuestionIdx++;
+                if (gameState.currentQuestionIdx < stage.questions.length) {
+                    renderCurrentQuestion();
+                } else {
+                    gameState.currentStageIdx++;
+                    gameState.currentQuestionIdx = 0;
+                    if (gameState.currentStageIdx < stagesData.length) {
+                        playSound('stageUp');
+                        renderCurrentQuestion();
+                    } else {
+                        showFinalReport();
+                    }
+                }
+            });
+        }
+
+        function showFeedback(isSuccess, title, message, callback) {
+            const modal = document.getElementById('feedback-modal');
+            const icon = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const msgEl = document.getElementById('feedback-message');
+
+            playSound(isSuccess ? 'correct' : 'wrong');
+
+            if (isSuccess) {
+                icon.className = 'w-16 h-16 mx-auto rounded-full flex items-center justify-center text-4xl mb-3 bg-emerald-100 text-emerald-600';
+                icon.textContent = '🌟';
+                titleEl.className = 'text-xl font-black mb-2 text-emerald-700';
+            } else {
+                icon.className = 'w-16 h-16 mx-auto rounded-full flex items-center justify-center text-4xl mb-3 bg-amber-100 text-amber-600';
+                icon.textContent = '💡';
+                titleEl.className = 'text-xl font-black mb-2 text-amber-700';
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            gameState.onFeedbackClose = callback;
+            modal.classList.remove('hidden');
+        }
+
+        function closeFeedbackModal() {
+            playSound('click');
+            document.getElementById('feedback-modal').classList.add('hidden');
+            if (typeof gameState.onFeedbackClose === 'function') {
+                const cb = gameState.onFeedbackClose;
+                gameState.onFeedbackClose = null;
+                cb();
+            }
+        }
+
+        function showFinalReport() {
+            playSound('win');
+            document.getElementById('progress-text').textContent = '١٠٠٪';
+            document.getElementById('progress-bar').style.width = '100%';
+            document.getElementById('progress-bar-mobile').style.width = '100%';
+            document.getElementById('header-stage-title').textContent = 'التَّقْرِيرُ النِّهَائِيُّ وَشَهَادَةُ التَّقْدِيرِ';
+
+            showScreen('screen-report');
+
+            // التاريخ الهجري / الميلادي باللغة العربية
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('report-date').textContent = `التَّارِيخُ: ${formattedDate}`;
+
+            document.getElementById('report-student-name').textContent = gameState.studentName;
+            const classEl = document.getElementById('report-student-class');
+            if (gameState.studentClass) {
+                classEl.textContent = `الْفَصْلُ الدِّرَاسِيُّ: ${gameState.studentClass}`;
+                classEl.classList.remove('hidden');
+            } else {
+                classEl.classList.add('hidden');
+            }
+
+            document.getElementById('report-total-score').textContent = `${toArabicDigits(gameState.score)} / ١٠٠`;
+            document.getElementById('report-percentage').textContent = `${toArabicDigits(gameState.score)}٪`;
+
+            let badgeText = '';
+            if (gameState.score >= 90) {
+                badgeText = 'قَارِئَةٌ نَاقِدَةٌ وَمُبْدِعَةٌ 👑';
+            } else if (gameState.score >= 75) {
+                badgeText = 'قَارِئَةٌ مُتَمَيِّزَةٌ وَمُتَفَوِّقَةٌ 🌟';
+            } else if (gameState.score >= 50) {
+                badgeText = 'قَارِئَةٌ مُجْتَهِدَةٌ 💪';
+            } else {
+                badgeText = 'بِدَايَةٌ وَاعِدَةٌ لِلْقِرَاءَةِ 🌱';
+            }
+            document.getElementById('report-badge').textContent = badgeText;
+
+            const breakdownBox = document.getElementById('skills-breakdown');
+            breakdownBox.innerHTML = '';
+
+            let weakestSkill = null;
+            let lowestPercent = 101;
+
+            const skillNotes = {
+                literal: {
+                    high: 'إِتْقَانٌ مُمْتَازٌ فِي اسْتِخْرَاجِ الْمَعْلُومَاتِ وَالْأَحْدَاثِ الْمُبَاشِرَةِ مِنَ النَّصِّ الْمَقْرُوءِ.',
+                    mid: 'أَدَاءٌ جَيِّدٌ، وَيُمْكِنُكِ رَفْعُ دِقَّتِكِ بِالرُّجُوعِ السَّرِيعِ إِلَى فِقَرَاتِ النَّصِّ لِلتَّأَكُّدِ مِنَ التَّفَاصِيلِ.',
+                    low: 'تَحْتَاجِينَ إِلَى الْقِرَاءَةِ الْمُتَأَنِّيَةِ لِلنَّصِّ لِتَحْدِيدِ الشَّخْصِيَّاتِ وَالزَّمَانِ وَالْأَحْدَاثِ الصَّرِيحَةِ.'
+                },
+                inferential: {
+                    high: 'قُدْرَةٌ رَائِعَةٌ عَلَى فَهْمِ مَعَانِي الْمُفْرَدَاتِ مِنَ السِّيَاقِ وَاسْتِنْتَاجِ الدَّوَافِعِ غَيْرِ الْمُصَرَّحِ بِهَا.',
+                    mid: 'اسْتِنْتَاجٌ طَيِّبٌ، تَذَكَّرِي دَائِماً رَبْطَ الْكَلِمَةِ بِالْجُمْلَةِ الَّتِي وَرَدَتْ فِيهَا لِفَهْمِ مَعْنَاهَا الدَّقِيقِ.',
+                    low: 'تَدَرَّبِي عَلَى اسْتِشْفَافِ مَعَانِي الْكَلِمَاتِ الْجَدِيدَةِ مِنْ سِيَاقِ الْجُمْلَةِ وَفَهْمِ أَسْبَابِ تَصَرُّفَاتِ الشَّخْصِيَّاتِ.'
+                },
+                applied: {
+                    high: 'بَرَاعَةٌ وَاضِحَةٌ فِي اسْتِخْلَاصِ الْقِيَمِ الْإِسْلَامِيَّةِ وَالْحَيَاتِيَّةِ وَتَطْبِيقِهَا فِي مَوَاقِفَ جَدِيدَةٍ.',
+                    mid: 'أَحْسَنْتِ، وَاصِلِي رَبْطَ مَا تَقْرَئِينَهُ فِي كِتَابِ لُغَتِي بِمَوَاقِفِ حَيَاتِكِ الْيَوْمِيَّةِ.',
+                    low: 'فَكِّرِي دَائِماً بَعْدَ قِرَاءَةِ أَيِّ نَصٍّ: مَا الْقِيمَةُ الَّتِي تَعَلَّمْتُهَا؟ وَكَيْفَ أُطَبِّقُهَا فِي حَيَاتِي؟'
+                },
+                critical: {
+                    high: 'تَفْكِيرٌ نَقْدِيٌّ نَاضِجٌ فِي التَّمْيِيزِ بَيْنَ الْحَقِيقَةِ وَالرَّأْيِ وَتَقْيِيمِ السُّلُوكِيَّاتِ بِمَوْضُوعِيَّةٍ.',
+                    mid: 'أَدَاءٌ جَيِّدٌ جِدّاً فِي التَّفْكِيرِ النَّقْدِيِّ، مَعَ مَزِيدٍ مِنَ التَّدْرِيبِ سَتُصْبِحِينَ قَارِئَةً نَاقِدَةً بَارِعَةً.',
+                    low: 'تَذَكَّرِي أَنَّ الْحَقِيقَةَ مَعْلُومَةٌ ثَابِتَةٌ يُمْكِنُ إِثْبَاتُهَا، بَيْنَمَا الرَّأْيُ يُعَبِّرُ عَنْ شُعُورٍ أَوْ تَقْدِيرٍ شَخْصِيٍّ.'
+                }
+            };
+
+            Object.keys(gameState.skills).forEach(key => {
+                const sk = gameState.skills[key];
+                const pct = sk.total > 0 ? Math.round((sk.earned / sk.total) * 100) : 0;
+
+                if (pct < lowestPercent) {
+                    lowestPercent = pct;
+                    weakestSkill = sk.name;
+                }
+
+                const noteText = pct >= 80 ? skillNotes[key].high : (pct >= 50 ? skillNotes[key].mid : skillNotes[key].low);
+
+                const row = document.createElement('div');
+                row.className = 'bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-xs';
+                row.innerHTML = `
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold mb-1.5">
+                        <span class="text-slate-800 flex items-center gap-1.5">
+                            <span>${sk.icon}</span>
+                            <span>${sk.name}</span>
+                        </span>
+                        <span class="text-teal-700 font-black">${toArabicDigits(pct)}٪ (${toArabicDigits(sk.earned)}/${toArabicDigits(sk.total)})</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
+                        <div class="h-full ${sk.color} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                    </div>
+                    <p class="text-xs text-slate-600 font-medium leading-relaxed">📌 ${noteText}</p>
+                `;
+                breakdownBox.appendChild(row);
+            });
+
+            const feedbackEl = document.getElementById('report-feedback-text');
+            if (gameState.score === 100) {
+                feedbackEl.textContent = `مَا شَاءَ اللَّهُ تَبَارَكَ اللَّهُ يَا ${gameState.studentName}! حَقَّقْتِ الدَّرَجَةَ الْكَامِلَةَ (١٠٠٪) بِإِتْقَانٍ تَامٍّ لِجَمِيعِ مُسْتَوَيَاتِ الْفَهْمِ الْقِرَائِيِّ مِنَ الْفَهْمِ الْحَرْفِيِّ حَتَّى الْفَهْمِ النَّقْدِيِّ. فَخُورَةٌ بِكِ مُعَلِّمَتُكِ أَمِيرَةُ الْمُوسَى!`;
+            } else if (gameState.score >= 75) {
+                feedbackEl.textContent = `أَدَاءٌ رَائِعٌ وَمُشَرِّفٌ يَا ${gameState.studentName}! أَظْهَرْتِ فَهْماً عَمِيقاً لِنَصِّ «رَيَّانُ يَزُورُ عَمَّهُ». وَلِمَزِيدٍ مِنَ التَّفَوُّقِ، رَكِّزِي عَلَى تَعْزِيزِ مَهَارَةِ «${weakestSkill}». مَعَ تَمَنِّيَاتِي لَكِ بِدَوَامِ التَّمَيُّزِ — مُعَلِّمَتُكِ أَمِيرَةُ الْمُوسَى.`;
+            } else {
+                feedbackEl.textContent = `أَحْسَنْتِ الْمُحَاوَلَةَ يَا ${gameState.studentName}! نَنْصَحُكِ بِإِعَادَةِ قِرَاءَةِ نَصِّ «رَيَّانُ يَزُورُ عَمَّهُ» بِتَأَنٍّ، وَالتَّرْكِيزِ عَلَى مَهَارَةِ «${weakestSkill}». هَيَّا أَعِيدِي الرِّحْلَةَ لِتُحَقِّقِي دَرَجَةً أَعْلَى!`;
+            }
+        }
+
+        function resetGame() {
+            playSound('click');
+            gameState.score = 0;
+            gameState.currentStageIdx = 0;
+            gameState.currentQuestionIdx = 0;
+            Object.keys(gameState.skills).forEach(k => {
+                gameState.skills[k].earned = 0;
+            });
+            document.getElementById('game-header').classList.add('hidden');
+            showScreen('screen-welcome');
+        }
+    </script>
+</body>
+</html>
